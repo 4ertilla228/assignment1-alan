@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "Assignment 1 - Contacts API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "contactId", "value": "" }
+  ],
+  "item": [
+    { "name": "1. GET info", "request": { "method": "GET", "url": "{{baseUrl}}/" } },
+    { "name": "2. GET list (filter: ?group=work)", "request": { "method": "GET", "url": "{{baseUrl}}/api/contacts?group=work" } },
+    {
+      "name": "3. POST create",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set('contactId', pm.response.json().data.id);"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alan Test\",\n  \"email\": \"alan@example.com\",\n  \"phone\": \"+77010000000\",\n  \"group\": \"friends\"\n}" },
+        "url": "{{baseUrl}}/api/contacts"
+      }
+    },
+    { "name": "4. GET one", "request": { "method": "GET", "url": "{{baseUrl}}/api/contacts/{{contactId}}" } },
+    {
+      "name": "5. PUT replace",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alan Replaced\",\n  \"email\": \"replaced@example.com\",\n  \"group\": \"work\"\n}" },
+        "url": "{{baseUrl}}/api/contacts/{{contactId}}"
+      }
+    },
+    {
+      "name": "6. PATCH update",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"phone\": \"+77019999999\"\n}" },
+        "url": "{{baseUrl}}/api/contacts/{{contactId}}"
+      }
+    },
+    { "name": "7. DELETE", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/contacts/{{contactId}}" } },
+    {
+      "name": "ERR 1. Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"name\": \"Broken\", " },
+        "url": "{{baseUrl}}/api/contacts"
+      }
+    },
+    {
+      "name": "ERR 2. Validation error (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"no-at-sign\",\n  \"group\": \"enemies\"\n}" },
+        "url": "{{baseUrl}}/api/contacts"
+      }
+    },
+    { "name": "ERR 3. Not found (404)", "request": { "method": "GET", "url": "{{baseUrl}}/api/contacts/00000000-0000-0000-0000-000000000000" } },
+    { "name": "ERR 4. Method not allowed (405)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/contacts" } }
+  ]
+}

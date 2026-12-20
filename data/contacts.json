@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "8789dd3e-af70-4d77-bce1-e7c9ca7d28fb",
+    "name": "Alan Test",
+    "email": "alan@example.com",
+    "phone": "+77010000000",
+    "group": "friends",
+    "createdAt": "2026-12-20T12:45:57.245Z",
+    "updatedAt": "2026-12-20T12:45:57.245Z"
+  }
+]
